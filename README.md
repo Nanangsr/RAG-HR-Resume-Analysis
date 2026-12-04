@@ -23,10 +23,7 @@ Berikut adalah struktur direktori lengkap proyek ini, sesuai dengan lingkungan p
 ```bash
 /RAG-HR-Resume-Analisis/
 ├── backend/
-│   ├── .venv/
-│   ├── __pycache__/
 │   ├── core/
-│   │   ├── __pycache__/
 │   │   ├── comparator.py
 │   │   ├── embedding.py
 │   │   ├── rag_chain.py
@@ -36,24 +33,21 @@ Berikut adalah struktur direktori lengkap proyek ini, sesuai dengan lingkungan p
 │   │   ├── jobs/
 │   │   └── resumes/
 │   ├── models/
-│   │   ├── __pycache__/
 │   │   ├── __init__.py
 │   │   └── best_resume_scorer.pkl
 │   ├── utils/
-│   │   ├── __pycache__/
 │   │   ├── jd_parser.py
 │   │   ├── name_extractor.py
 │   │   ├── resume_parser.py
 │   │   └── resume_standardizer.py
 │   ├── vector_store/
 │   │   └── chroma/
-│   ├── .env
+│   ├── .env.example
 │   ├── app.py
 │   ├── initialize_db.py
 │   └── requirements.txt
 │
 └── frontend/
-    ├── node_modules/
     ├── public/
     │   ├── hero-image.svg
     │   └── logo.svg
@@ -157,13 +151,13 @@ Untuk menjalankan proyek ini di lingkungan lokal Anda, ikuti langkah-langkah ber
         ```bash
         pip install -r requirements.txt
         ```
-    * Atur API Key di .env
+    * Salin `.env.example` menjadi `.env`, lalu isi `GROQ_API_KEY` (gratis di https://console.groq.com/keys):
         ```bash
-        GROQ_API_KEY="gsk_xxxxxx" (Dapatkan GROQ API KEY di laman berikut https://console.groq.com/keys)
-        EMBEDDING_MODEL="all-MiniLM-L6-v2"
+        cp .env.example .env
         ```
+      Nama model LLM diatur lewat `GROQ_MODEL` dan `GROQ_MODEL_STANDARDIZER`. Groq rutin mematikan model lama, jadi cek daftar model aktif di https://console.groq.com/docs/models dan ganti nilainya di `.env` bila perlu (tanpa mengubah kode).
 
-    * Siapkan data CV. Buat folder `data/resumes` dan letakkan semua file CV (PDF/DOCX) Anda di dalamnya.
+    * Siapkan data CV di folder `data/resumes`. Folder ini sudah berisi beberapa CV **fiktif** untuk uji coba. Jangan mengunggah CV orang sungguhan ke repositori publik.
 
     * **Inisialisasi Database Vektor (Hanya dilakukan sekali di awal):**
         ```bash
@@ -207,5 +201,11 @@ Untuk menjalankan proyek ini di lingkungan lokal Anda, ikuti langkah-langkah ber
     * Hasil dapat dieksplorasi melalui tab Ranking, Visualisasi, atau Analisis Naratif.
 <img width="385" alt="image" src="https://github.com/user-attachments/assets/b7093e4e-8831-49d1-80e7-36e1e7d8bcd3" />
 
+## ⚠️ Keterbatasan
+
+* **Model skor (`best_resume_scorer.pkl`)** adalah LightGBM yang dilatih di `notebook/model-training-basemodel.ipynb` untuk meniru kolom "AI Score (0-100)" dari dataset publik sintetis berisi 1.000 kandidat (`notebook/AI_Resume_Screening.csv`). Pada 200 data uji hasilnya MAE 1,69 dan R² 0,989. Angka ini menunjukkan model bisa meniru skor sintetis tersebut, **bukan** bahwa model memprediksi keputusan rekrutmen nyata.
+* Hasil LLM bisa berbeda antar model dan antar waktu. Skor dan narasi dipakai sebagai alat bantu, bukan pengganti penilaian tim HR.
+* Data CV di repositori ini fiktif.
+
 ---
-© 2024 Nanang Safiu Ridho - Data Scientist Intern at Global Data Inspirasi
+© 2025 Nanang Safiu Ridho — dibuat saat Data Scientist Intern di PT Global Data Inspirasi (DataIns)
