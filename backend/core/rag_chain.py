@@ -23,7 +23,7 @@ class ResumeRagChain:
         self.domain = domain.lower()
         self.llm = ChatGroq(
             temperature=0,
-            model_name="llama3-8b-8192",
+            model_name=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
             api_key=os.getenv("GROQ_API_KEY"),
             request_timeout=120,
             model_kwargs={"seed": 42}
